@@ -1,0 +1,9 @@
+[project]
+name = "vui-livekit"
+version = "0.1.0"
+description = "LiveKit Agents realtime model for Vui (fluxions.ai)"
+requires-python = ">=3.10"
+dependencies = [
+    "livekit-agents>=1.0",
+    "aiohttp",
+]
