@@ -31,6 +31,24 @@ session = AgentSession(llm=VuiRealtimeModel(
 # ... session.start(agent=..., room=...)
 ```
 
+## Just the voice (TTS)
+
+`vui_tts.py` is a LiveKit `tts.TTS` for Vui's voices — use it in any
+STT→LLM→TTS pipeline or with `session.say(...)`:
+
+```python
+from vui_tts import VuiTTS
+
+tts = VuiTTS(api_key="<FLUXIONS_KEY>", voice="maeve")
+```
+
+Quick standalone check (writes `out.wav`):
+
+```sh
+export FLUXIONS_KEY=...
+uv run python vui_tts.py "Hello from Vui."
+```
+
 ## Config
 
 | env | default |
