@@ -34,6 +34,20 @@ NUM_CHANNELS = 1
 BASE_URL = "https://api.fluxions.ai"
 
 
+async def list_voices(api_key: str, base_url: str = BASE_URL) -> list[dict]:
+    """Fetch the available Vui voices (GET /vui/voices).
+
+    Returns a list of dicts with at least a "voice_id" (e.g. "maeve.h736bab09a").
+    See https://fluxions.ai/docs for the full API.
+    """
+    async with aiohttp.ClientSession() as http:
+        async with http.get(
+            f"{base_url.rstrip('/')}/vui/voices", headers={"Authorization": api_key}
+        ) as r:
+            r.raise_for_status()
+            return (await r.json()).get("voices", [])
+
+
 class VuiTTS(tts.TTS):
     def __init__(
         self,
@@ -131,6 +145,14 @@ if __name__ == "__main__":
     import os
     import sys
     import wave
+
+    # `uv run python vui_tts.py voices`  -> list available voices
+    if len(sys.argv) > 1 and sys.argv[1] == "voices":
+        async def show() -> None:
+            for v in await list_voices(os.environ["FLUXIONS_KEY"]):
+                print(v["voice_id"])
+        asyncio.run(show())
+        sys.exit(0)
 
     text = sys.argv[1] if len(sys.argv) > 1 else "Hi, this is Vui running through LiveKit."
 

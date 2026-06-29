@@ -49,6 +49,25 @@ export FLUXIONS_KEY=...
 uv run python vui_tts.py "Hello from Vui."
 ```
 
+### List voices
+
+```sh
+uv run python vui_tts.py voices        # maeve.h736bab09a, harry.h736bab09a, ...
+```
+
+```python
+from vui_tts import list_voices
+voices = await list_voices("<FLUXIONS_KEY>")   # GET /vui/voices
+```
+
+Or straight from the API:
+
+```sh
+curl -H "Authorization: $FLUXIONS_KEY" https://api.fluxions.ai/vui/voices
+```
+
+Full API reference: **https://fluxions.ai/docs**
+
 ## Config
 
 | env | default |
